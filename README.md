@@ -23,33 +23,25 @@ At inference the demo uses the **audio-only student path** (lyrics branch zeroed
 
 ---
 
-## Deploy on Streamlit Community Cloud (recommended)
+## Deploy on Streamlit Community Cloud
 
-The public GitHub repo is **lean** (~few MB of code). Heavy artefacts are **not committed**:
+The repo includes **`demo/data/index.npz`** (~15 MB, prebuilt 10k search index). No secrets or Release upload required.
 
-| Artefact | Size | How Cloud gets it |
-|----------|------|-------------------|
-| `index.npz` | ~15 MB | **Streamlit Secret** URL (GitHub Release / HF) |
-| CLAP + student weights | ~2.2 GB | Not needed at runtime (index is prebuilt) |
-| Audio clips | ~27 GB | Not needed (YouTube playback only) |
+| Artefact | In git? | Needed on Cloud? |
+|----------|---------|------------------|
+| `demo/data/index.npz` | **Yes** | **Yes** (search index) |
+| CLAP + student weights | No | No (index is prebuilt) |
+| Audio clips | No | No (YouTube playback only) |
 
 ### Steps
 
-1. **Upload `demo/data/index.npz`** to a [GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github) (or Hugging Face / cloud storage). Copy the direct download URL.
+1. Push this repo to GitHub (already includes `index.npz`).
+2. [share.streamlit.io](https://share.streamlit.io) → **New app** → repo `ov-mmer-app`, branch `master`, main file: **`app.py`**.
+3. Deploy — no extra secrets needed.
 
-2. **Push this repo** to GitHub (only code + `demo/query_bank.txt` + seeds).
+`requirements.txt` is the slim runtime set (Streamlit, SBERT, Plotly). No yt-dlp / CLAP on Cloud.
 
-3. **Streamlit Cloud** → [share.streamlit.io](https://share.streamlit.io) → New app → select repo, main file: `app.py`.
-
-4. **Settings → Secrets** (see [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example)):
-
-```toml
-ovmmer_index_url = "https://github.com/YOUR_USER/ov-mmer-app/releases/download/v1.0.0/index.npz"
-```
-
-5. Deploy. On first load the app downloads the index once into `demo/data/`.
-
-`requirements.txt` is the **slim runtime** set (Streamlit, SBERT, Plotly). No yt-dlp / CLAP on Cloud.
+**Optional:** set `ovmmer_index_url` in Streamlit Secrets only if you host the index elsewhere (see [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example)).
 
 ---
 
@@ -160,7 +152,7 @@ export OVMMER_MODELS_ROOT=/path/to/models
 |------|------|---------|
 | `models/*.pt`, `*.pth` | ~2.2 GB | No |
 | `demo/data/clips/` | ~27 GB | No |
-| `demo/data/index.npz` | ~15 MB | No — use Release + Secret on Cloud |
+| `demo/data/index.npz` | ~15 MB | **Yes** (bundled for Streamlit Cloud) |
 | `demo/data/catalog.csv` | ~2.6 MB | No — rebuild with `./run catalog-10k` |
 
 Clips are **retained after indexing** (`delete_clips_after_index: false`) for local re-indexing.

@@ -40,11 +40,10 @@ models/*
 *.pth
 
 # -----------------------------------------------------------------------------
-# Heavy demo artefacts (rebuild locally or fetch index via Streamlit secret)
+# Heavy demo artefacts (clips, catalog CSV, caches — index.npz is committed)
 # -----------------------------------------------------------------------------
 demo/data/clips/
 demo/data/clips/**
-demo/data/*.npz
 demo/data/*.csv
 demo/data/*.json
 demo/data/*.log
