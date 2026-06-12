@@ -1,5 +1,7 @@
 # OV-MMER-APP
 
+**Live demo:** [ov-mmer-app.streamlit.app](https://ov-mmer-app.streamlit.app/)
+
 Interactive **open-vocabulary mood playlist** demo for **Sinhala music**, built on the fusion student from the OV-MMER research codebase.
 
 **Publication:** *Enhancing Music Recommendation Systems with Open-Vocabulary Multimodal Emotion Retrieval: A Cross-Dataset Semantic Fusion Approach*  
@@ -23,9 +25,13 @@ At inference the demo uses the **audio-only student path** (lyrics branch zeroed
 
 ---
 
-## Deploy on Streamlit Community Cloud
+## Live app (Streamlit Community Cloud)
 
-The repo includes **`demo/data/index.npz`** (~15 MB, prebuilt 10k search index). No secrets or Release upload required.
+**URL:** [https://ov-mmer-app.streamlit.app/](https://ov-mmer-app.streamlit.app/)
+
+The deployed app searches a prebuilt **10 000-track** Sinhala catalog. Type an English mood phrase, browse ranked matches, and play tracks via the embedded YouTube player.
+
+This repo includes **`demo/data/index.npz`** (~15 MB). No secrets or Release upload required.
 
 | Artefact | In git? | Needed on Cloud? |
 |----------|---------|------------------|
@@ -33,13 +39,13 @@ The repo includes **`demo/data/index.npz`** (~15 MB, prebuilt 10k search index).
 | CLAP + student weights | No | No (index is prebuilt) |
 | Audio clips | No | No (YouTube playback only) |
 
-### Steps
-
-1. Push this repo to GitHub (already includes `index.npz`).
-2. [share.streamlit.io](https://share.streamlit.io) → **New app** → repo `ov-mmer-app`, branch `master`, main file: **`app.py`**.
-3. Deploy — no extra secrets needed.
-
 `requirements.txt` is the slim runtime set (Streamlit, SBERT, Plotly). No yt-dlp / CLAP on Cloud.
+
+### Redeploy or fork
+
+1. Push this repo to GitHub (includes `index.npz` on branch **`main`**).
+2. [share.streamlit.io](https://share.streamlit.io) → **New app** → repo `ov-mmer-app`, branch **`main`**, main file: **`app.py`**.
+3. Deploy — no extra secrets needed.
 
 **Optional:** set `ovmmer_index_url` in Streamlit Secrets only if you host the index elsewhere (see [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example)).
 
@@ -104,9 +110,9 @@ OV-MMER-APP/
 │   └── scrape_catalog.py
 ├── demo/
 │   ├── data/
-│   │   ├── catalog.csv    # Curated track metadata (shipped)
+│   │   ├── catalog.csv    # Curated track metadata (gitignored; build locally)
 │   │   ├── clips/         # Local audio excerpts (gitignored)
-│   │   └── index.npz      # Embedding index (gitignored; build locally)
+│   │   └── index.npz      # Embedding index (committed for Streamlit Cloud)
 │   ├── query_bank.txt     # Example open-vocabulary queries
 │   └── seeds/
 │       ├── official_channels.txt
