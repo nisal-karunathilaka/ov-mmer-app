@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# OV-MMER-APP entrypoint — run from the app root: ./run <command>
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+PY="$ROOT/.venv/bin/python"
+STREAMLIT="$ROOT/.venv/bin/streamlit"
+
+require_venv() {
+  if [[ ! -x "$PY" ]]; then
+    echo "Virtual environment missing. Run:  ./run setup" >&2
+    exit 1
+  fi
+}
+
+cmd="${1:-app}"
+shift || true
+
+case "$cmd" in
+  setup)
+    bash "$ROOT/scripts/setup_venv.sh"
+    ;;
+  app|run|start)
+    require_venv
+    exec "$STREAMLIT" run app.py "$@"
+    ;;
+  scrape)
+    require_venv
+    exec "$PY" scripts/scrape_catalog.py "$@"
+    ;;
+  download)
+    require_venv
+    exec "$PY" scripts/download_clips.py "$@"
+    ;;
+  index|build-index)
+    require_venv
+    exec "$PY" scripts/build_index.py "$@"
+    ;;
+  pipeline)
+    require_venv
+    exec "$PY" scripts/run_p0.py "$@"
+    ;;
+  enrich-years)
+    require_venv
+    exec "$PY" scripts/enrich_release_years.py "$@"
+    ;;
+  catalog-10k|10k)
+    require_venv
+    exec "$PY" scripts/build_catalog_10k.py "$@"
+    ;;
+  python)
+    require_venv
+    exec "$PY" "$@"
+    ;;
+  help|-h|--help)
+    cat <<EOF
+Usage: ./run <command> [args...]
+
+Commands:
+  setup          Create .venv and install requirements
+  app            Start Streamlit demo (default)
+  catalog-10k    Build 10k Sinhala catalog from YouTube channels
+  download       Download missing audio clips (--workers N)
+  index          Build embedding index (--skip-indexed)
+  pipeline       Quick path: scrape → download → index (--limit N)
+  scrape         Scrape channel metadata only (--limit N)
+  enrich-years   Optional release-year metadata enrichment
+  python         Run a script with the app venv
+
+Examples:
+  ./run setup
+  ./run app
+  ./run catalog-10k --target 10000 --sync-catalog
+  ./run download --workers 4
+  ./run index --skip-indexed
+  ./run pipeline --limit 200
+EOF
+    ;;
+  *)
+    echo "Unknown command: $cmd" >&2
+    echo "Run './run help' for usage." >&2
+    exit 1
+    ;;
+esac

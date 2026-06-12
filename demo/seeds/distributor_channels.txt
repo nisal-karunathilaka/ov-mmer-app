@@ -1,0 +1,7 @@
+# Sri Lankan music distributors — scrape popular uploads first (individual tracks).
+# Used with channel_sort=popular; compilations filtered by catalog_filters.py.
+
+https://www.youtube.com/@ToranaMusicBox
+https://www.youtube.com/@MEntertainmentsPL
+https://www.youtube.com/@evokelk
+https://www.youtube.com/@DrRohanaWeerasingheOfficial

@@ -1,0 +1,11 @@
+# Streamlit Community Cloud — app runtime only (prebuilt index.npz required).
+# For local scrape/download/index pipeline see requirements-build.txt
+
+streamlit>=1.32
+plotly>=5.18
+pyyaml>=6.0
+pandas>=2.0
+numpy>=1.26
+sentence-transformers>=2.6
+torch>=2.6.0
+requests>=2.31

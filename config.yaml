@@ -1,0 +1,57 @@
+# All paths relative to OV-MMER-APP root.
+
+models:
+  root: ./models
+  variant: 15sec
+  student_checkpoint: student_model_15sec.pth
+  clap_checkpoint: music_audioset_epoch_15_esc_90.14.pt
+  sbert_model: all-MiniLM-L6-v2
+
+demo:
+  catalog_csv: demo/data/catalog.csv
+  clips_dir: demo/data/clips
+  index_npz: demo/data/index.npz
+  query_bank: demo/query_bank.txt
+  seeds:
+    channels: demo/seeds/official_channels.txt
+    distributors: demo/seeds/distributor_channels.txt
+    bootstrap: demo/seeds/bootstrap_catalog.csv
+
+pipeline:
+  clip_duration_sec: 15
+  segment_positions: [0.2, 0.5, 0.75]
+  segment_strategy: tri_mean
+  audio_format: mp3
+  audio_quality: "3"
+  download_mode: segment_span
+  delete_clips_after_index: false
+  sample_rate: 48000
+  min_duration_sec: 90
+  max_duration_sec: 600
+  p0_limit: 200
+  p1_limit: 10000
+  song_list_target: 10000
+  song_list_csv: demo/data/song_list_10k.csv
+  min_release_year: 0
+  require_release_year: false
+  per_channel_scrape_limit: 500
+  per_channel_scrape_limit_topic: 0
+  per_channel_scrape_limit_handles: 500
+  per_channel_scrape_limit_distributors: 0
+  channel_sort: popular
+  strict_studio_original: true
+  download_workers: 4
+  download_stagger_sec: 0.75
+  download_rate_limit_pause_sec: 45
+  download_sleep_interval: 1.0
+  download_max_sleep_interval: 3.0
+  download_retries: 3
+  catalog_tiers:
+    core:
+      strict_studio_original: true
+    extended:
+      strict_studio_original: false
+
+app:
+  top_k_default: 10
+  title: OV-MMER Sinhala Mood Playlist

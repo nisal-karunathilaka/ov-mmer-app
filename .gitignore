@@ -1,0 +1,67 @@
+# =============================================================================
+# OV-MMER-APP — GitHub + Streamlit Community Cloud
+# Commit: app code, config, seeds, query_bank, scripts (small).
+# Ignore: checkpoints, audio clips, indexes, large CSV/cache (build locally).
+# =============================================================================
+
+# Python / tooling
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Streamlit secrets only (config.toml is committed)
+.streamlit/secrets.toml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+
+# -----------------------------------------------------------------------------
+# Model checkpoints (~2.2 GB CLAP + student) — local or Release download
+# -----------------------------------------------------------------------------
+models/*
+!models/README.md
+*.pt
+*.pth
+
+# -----------------------------------------------------------------------------
+# Heavy demo artefacts (rebuild locally or fetch index via Streamlit secret)
+# -----------------------------------------------------------------------------
+demo/data/clips/
+demo/data/clips/**
+demo/data/*.npz
+demo/data/*.csv
+demo/data/*.json
+demo/data/*.log
+demo/data/catalog_staging*
+demo/data/song_list_10k*
+demo/data/release_year_cache.json
+demo/data/.tmp/
+
+# Keep empty data dir marker
+!demo/data/.gitkeep
+
+# -----------------------------------------------------------------------------
+# Download temp files
+# -----------------------------------------------------------------------------
+*.part
+*.webm
+*.m4a
+*.opus
+tmp/
+.cache/

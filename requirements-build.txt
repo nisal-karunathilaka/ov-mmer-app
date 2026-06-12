@@ -1,0 +1,11 @@
+# Full local pipeline: scrape → download → index (not used on Streamlit Cloud).
+-r requirements.txt
+
+yt-dlp>=2024.1
+scikit-learn>=1.4
+librosa>=0.10
+tqdm>=4.66
+torchaudio>=2.6.0
+torchvision>=0.21.0
+torchlibrosa>=0.1.0
+laion-clap==1.1.7
